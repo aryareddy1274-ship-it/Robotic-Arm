@@ -1,0 +1,14 @@
+# CMake build files
+build/
+
+# Compiled binaries
+*.exe
+*.o
+*.obj
+
+# VS Code local configuration
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
