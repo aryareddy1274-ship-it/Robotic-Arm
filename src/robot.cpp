@@ -1,6 +1,5 @@
 
 #include "Robot.h"
-
 #include <cmath>
 
 Robot::Robot(double l1, double l2, double l3)
@@ -16,12 +15,15 @@ void Robot::setJointAngles(double q1, double q2, double q3)
     jointAngles = { q1, q2, q3 };
 }
 
-Eigen::Vector3d Robot::getEndEffectorPosition() const
+std::array<Eigen::Vector3d, 4> Robot::getJointPositions() const
 {
-    // Start at the robot's base
+    std::array<Eigen::Vector3d, 4> positions;
+
     Eigen::Matrix4d transform = Eigen::Matrix4d::Identity();
 
-    // Process each joint and link
+    // Base position
+    positions[0] = Eigen::Vector3d(0, 0, 0);
+
     for (int i = 0; i < 3; i++)
     {
         double angle = jointAngles[i];
@@ -30,7 +32,6 @@ Eigen::Vector3d Robot::getEndEffectorPosition() const
         double c = std::cos(angle);
         double s = std::sin(angle);
 
-        // Rotation around Z followed by translation along local X
         Eigen::Matrix4d linkTransform;
 
         linkTransform <<
@@ -40,8 +41,14 @@ Eigen::Vector3d Robot::getEndEffectorPosition() const
             0,  0, 0, 1;
 
         transform = transform * linkTransform;
+
+        positions[i + 1] = transform.block<3, 1>(0, 3);
     }
 
-    // Extract the final X, Y and Z coordinates
-    return transform.block<3, 1>(0, 3);
+    return positions;
+}
+
+Eigen::Vector3d Robot::getEndEffectorPosition() const
+{
+    return getJointPositions()[3];
 }
