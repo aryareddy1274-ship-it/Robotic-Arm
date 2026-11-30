@@ -5,6 +5,7 @@
 #include <iostream>
 #include <cmath>
 #include <algorithm>
+#include <array>
 
 double DrawJointSlider(Font font, const char *label,
                        double value, double minValue,
@@ -70,6 +71,17 @@ int main()
     double q2 = 0.0;
     double q3 = 0.0;
 
+    // Individual joint limits in radians
+    std::array<double, 3> minLimits = {
+        -PI,
+        -PI / 2.0,
+        -3.0 * PI / 4.0};
+
+    std::array<double, 3> maxLimits = {
+        PI,
+        PI / 2.0,
+        3.0 * PI / 4.0};
+
     // Create a window
     const int screenWidth = 1200;
     const int screenHeight = 800;
@@ -117,9 +129,9 @@ int main()
             q3 -= speed;
 
         // Apply joint limits: -180 to +180 degrees
-        q1 = std::clamp(q1, -PI, PI);
-        q2 = std::clamp(q2, -PI, PI);
-        q3 = std::clamp(q3, -PI, PI);
+        q1 = std::clamp(q1, minLimits[0], maxLimits[0]);
+        q2 = std::clamp(q2, minLimits[1], maxLimits[1]);
+        q3 = std::clamp(q3, minLimits[2], maxLimits[2]);
 
         // Update robot joint angles
         robot.setJointAngles(q1, q2, q3);
@@ -188,13 +200,13 @@ int main()
                    {20, 20}, 22, 1, RAYWHITE);
 
         q1 = DrawJointSlider(uiFont, "Joint 1",
-                             q1, -PI, PI, 25, 85);
+                             q1, minLimits[0], maxLimits[0], 25, 85);
 
         q2 = DrawJointSlider(uiFont, "Joint 2",
-                             q2, -PI, PI, 25, 145);
+                             q2, minLimits[1], maxLimits[1], 25, 145);
 
         q3 = DrawJointSlider(uiFont, "Joint 3",
-                             q3, -PI, PI, 25, 205);
+                             q3, minLimits[2], maxLimits[2], 25, 205);
 
         EndDrawing();
     }
