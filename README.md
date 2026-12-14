@@ -1,6 +1,6 @@
-# Robotic-Arm
-Simple Robotic Arm simulator
 # Robotic Arm Builder
+
+A simple robotic arm simulator.
 
 An open-source C++ project focused on building, modelling and simulating robotic manipulators from the ground up.
 
@@ -15,10 +15,13 @@ Rather than relying entirely on existing robotics simulation frameworks, the obj
 ## Current Features
 
 - 3D visualization using raylib
-- Three-link planar robotic arm model
-- Three revolute joints
-- Forward kinematics using homogeneous transformation matrices
-- End-effector position calculation using Eigen
+- Six-degree-of-freedom (6-DOF) spatial robot model
+- Six revolute joints
+- Forward kinematics using Denavit–Hartenberg (DH) parameters
+- Homogeneous transformation matrices
+- Joint position calculation using Eigen
+- Independent keyboard control of six joints
+- Interactive camera mode with zoom
 - CMake-based project configuration
 
 ## Technology Stack
@@ -55,10 +58,15 @@ The project is being developed incrementally.
 - [x] Initial C++ project setup
 - [x] 3D visualization environment
 - [x] Three-link planar robot model
-- [x] Forward kinematics implementation
-- [ ] Interactive joint angle control
-- [ ] Visual representation of robotic links and joints
-- [ ] Inverse kinematics
+- [x] Planar forward kinematics
+- [x] Six-DOF spatial robot model
+- [x] DH-based forward kinematics
+- [x] Spatial joint position calculation
+- [x] Keyboard-based joint control
+- [x] Basic camera navigation and zoom
+- [x] Interactive joint angle sliders
+- [ ] Improved robotic link and joint visualization
+- [ ] Six-axis inverse kinematics
 - [ ] User-configurable link dimensions and joint limits
 - [ ] Trajectory generation and visualization
 - [ ] Collision detection
@@ -67,7 +75,7 @@ The project is being developed incrementally.
 
 ## Project Status
 
-<em>Early development — core architecture and forward kinematics are currently being implemented.</em>
+*Early development — transitioning from planar kinematics to a six-degree-of-freedom spatial robotic manipulator.*
 
 ## Motivation
 
