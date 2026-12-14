@@ -83,4 +83,5 @@ The project is intended as a practical exploration of robotics, rigid-body trans
 
 ## License
 
-To be determined.
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
